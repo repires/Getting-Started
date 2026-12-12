@@ -1,0 +1,23 @@
+{
+  "org": "$HZN_ORG_ID",
+  "label": "Hello world frontend for $ARCH",
+  "description": "Frontend service for the distributed hello world application; requires the backend service",
+  "url": "frontend-hello-world",
+  "version": "$SERVICE_VERSION",
+  "arch": "$ARCH",
+  "public": true,
+  "sharable": "singleton",
+  "requiredServices": [
+    { "name": "backend-hello-world", "versionRange": "[0.0.0,INFINITY)" }
+  ],
+  "userInput": [],
+  "deployment": {
+    "services": {
+      "frontend-hello-world": {
+        "image": "$DOCKER_HUB_ID/frontend-hello-world:$SERVICE_VERSION",
+        "environment": { "BACKEND_URL": "http://backend-hello-world:8000" },
+        "ports": [{ "HostIP": "0.0.0.0", "HostPort": "8080:8080/tcp" }]
+      }
+    }
+  }
+}

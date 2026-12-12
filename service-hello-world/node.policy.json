@@ -1,0 +1,7 @@
+{
+    "properties": [
+        { "name": "openhorizon.allowPrivileged", "value": false },
+        { "name": "purpose", "value": "network-edge" }
+    ],
+    "constraints": []
+}

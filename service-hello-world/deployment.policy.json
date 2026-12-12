@@ -1,0 +1,18 @@
+{
+    "label": "frontend-hello-world Deployment Policy",
+    "description": "Auto-deploy frontend-hello-world (pulls in required backend-hello-world)",
+    "service": {
+      "name": "frontend-hello-world",
+      "org": "$HZN_ORG_ID",
+      "arch": "*",
+      "serviceVersions": [{ "version": "$SERVICE_VERSION", "priority": {} }]
+    },
+    "properties": [],
+    "constraints": ["purpose == network-edge"],
+    "userInput": [{
+        "serviceOrgid": "$HZN_ORG_ID",
+        "serviceUrl": "frontend-hello-world",
+        "serviceVersionRange": "[0.0.0,INFINITY)",
+        "inputs": []
+    }]
+}
