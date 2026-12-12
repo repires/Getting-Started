@@ -1,0 +1,26 @@
+{
+  "org": "$HZN_ORG_ID",
+  "label": "$SERVICE_NAME for $ARCH",
+  "description": "A minimal Hello World HTTP service demonstrating an Open Horizon distributed application",
+  "documentation": "https://github.com/open-horizon-services/Getting-Started/tree/main/service-hello-world",
+  "url": "$SERVICE_NAME",
+  "version": "$SERVICE_VERSION",
+  "arch": "$ARCH",
+  "public": true,
+  "sharable": "singleton",
+  "requiredServices": [],
+  "userInput": [],
+  "deployment": {
+    "services": {
+      "$SERVICE_NAME": {
+        "image": "$SERVICE_CONTAINER",
+        "ports": [
+          {
+            "HostIP": "0.0.0.0",
+            "HostPort": "8000:8000/tcp"
+          }
+        ]
+      }
+    }
+  }
+}
