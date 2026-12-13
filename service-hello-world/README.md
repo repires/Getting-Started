@@ -11,16 +11,17 @@ No dependencies beyond Python 3 stdlib. Containers: `backend/Dockerfile`, `front
 ## Run locally (no Docker/Horizon needed)
 
 ```sh
-make test   # starts both on 18000/18080, curls them, stops them
+make test   # starts both on 18000/18080, asserts frontend returns backend message, stops both (trap cleanup)
 ```
 
 ## Build, publish, deploy
 
 ```sh
 export DOCKER_HUB_ID=your-dockerhub-id HZN_ORG_ID=myorg
+make run      # docker run both on one network (backend DNS name resolves), frontend on :8080; make stop removes
 make push     # build + push backend-hello-world and frontend-hello-world images
 make publish  # hzn exchange service publish (both) + deployment policy
-make check    # show envsubst'd service definitions; validate JSON
+make check    # validate all JSON + assert frontend requiredServices.serviceName == backend-hello-world
 ```
 
 Register the node with `node.policy.json` (`purpose=network-edge`) as in the

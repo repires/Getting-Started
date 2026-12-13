@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Frontend: GET / -> backend message if reachable, else fallback (stdlib only)."""
-import http.server, json, os, socketserver, urllib.error, urllib.request
+import http.server, json, os, urllib.request
 
 PORT = int(os.environ.get("FRONTEND_PORT", "8080"))
 BACKEND = os.environ.get("BACKEND_URL", "http://backend-hello-world:8000")
@@ -24,6 +24,6 @@ class H(http.server.BaseHTTPRequestHandler):
     def log_message(self, *a): pass
 
 if __name__ == "__main__":
-    with socketserver.TCPServer(("", PORT), H) as s:
+    with http.server.ThreadingHTTPServer(("", PORT), H) as s:
         print(f"frontend on {PORT}, backend={BACKEND}")
         s.serve_forever()

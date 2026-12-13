@@ -8,7 +8,7 @@
   "public": true,
   "sharable": "singleton",
   "requiredServices": [
-    { "name": "backend-hello-world", "versionRange": "[0.0.0,INFINITY)" }
+    { "serviceName": "backend-hello-world", "versionRange": "[0.0.0,INFINITY)" }
   ],
   "userInput": [],
   "deployment": {
