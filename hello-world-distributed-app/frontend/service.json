@@ -1,0 +1,51 @@
+{
+  "label": "Hello World Distributed App (frontend)",
+  "description": "Serves the web UI and calls the greeting service backend to compose the greeting.",
+  "version": "1.0.0",
+  "architecture": [
+    "amd64",
+    "arm64"
+  ],
+  "cpu": "100m",
+  "memory": "64M",
+  "services": [
+    {
+      "name": "frontend",
+      "image": "python:3.11-slim",
+      "privileged": false,
+      "portMappings": [
+        {
+          "type": "tcp",
+          "in": 8081,
+          "out": 8081,
+          "rule": "web"
+        }
+      ],
+      "env": [
+        {
+          "name": "PORT",
+          "value": "8081"
+        },
+        {
+          "name": "GREETING_URL",
+          "value": "http://greeting-service:8080"
+        }
+      ],
+      "requiredServices": [
+        {
+          "name": "greeting",
+          "org": "example-org",
+          "version": "1.0.0",
+          "arch": "amd64",
+          "policy": "equals"
+        }
+      ],
+      "resources": {
+        "limits": {
+          "cpu": "100m",
+          "memory": "64M"
+        }
+      }
+    }
+  ]
+}

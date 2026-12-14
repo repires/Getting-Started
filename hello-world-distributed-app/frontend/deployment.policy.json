@@ -1,0 +1,12 @@
+{
+  "deployment": {
+    "services": {
+      "example-org/helloworld-frontend": {
+        "serviceUrl": "https://github.com/open-horizon-services/Getting-Started",
+        "serviceOrgid": "example-org",
+        "serviceArch": "amd64",
+        "serviceVersion": "1.0.0"
+      }
+    }
+  }
+}

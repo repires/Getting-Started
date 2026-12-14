@@ -1,0 +1,38 @@
+{
+  "label": "Greeting service (backend)",
+  "description": "Returns JSON greetings. The backend half of the hello-world distributed application.",
+  "version": "1.0.0",
+  "architecture": [
+    "amd64",
+    "arm64"
+  ],
+  "cpu": "100m",
+  "memory": "64M",
+  "services": [
+    {
+      "name": "greeting",
+      "image": "python:3.11-slim",
+      "privileged": false,
+      "portMappings": [
+        {
+          "type": "tcp",
+          "in": 8080,
+          "out": 8080,
+          "rule": "web"
+        }
+      ],
+      "env": [
+        {
+          "name": "PORT",
+          "value": "8080"
+        }
+      ],
+      "resources": {
+        "limits": {
+          "cpu": "100m",
+          "memory": "64M"
+        }
+      }
+    }
+  ]
+}
