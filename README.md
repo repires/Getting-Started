@@ -80,3 +80,7 @@ Similar to the instructions above for contributing a microservice, if you want t
 #### Files for a top-level service designed to be a deployment pattern or deployment policy
 
 Each service designed to be composed as a deployment pattern should have a service definition json file and a deployment pattern json that can be used to publish the service to a management hub. See the `service.json` and `pattern.json` file of the `Achatina` **(add link when we have it merged)** service for an example.
+
+## Hello world distributed application example
+
+[`hello-world-distributed-app/`](hello-world-distributed-app/) is a minimal working example of the flow above: a standard-library-only Python HTTP service, its `Dockerfile`, `service.json`, `pattern.json`, and node policy, plus Makefile targets to run it locally, build and push the container, publish the service and pattern to a management hub, and register an edge node. Follow the README in that directory to run it. Copy the directory into your own service repository and adjust the service name, pattern name, and variables (`DOCKER_HUB_ID`, `HZN_ORG_ID`, `SERVICE_VERSION`, `ARCH`) for your hub.
