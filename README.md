@@ -2,6 +2,10 @@
 
 This project was created to house edge micro-services that can be easily built, tested, and published to any open horizon management hub.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed contributing guidelines.
+
 ## Learn more about Open Horizon 
 **Open Horizon documentation repository coming soon!** For the time being, you can learn more about [Open Horizon here](https://www.ibm.com/support/knowledgecenter/SSFKVV_4.2/kc_welcome_containers.html).
 
